@@ -1,19 +1,16 @@
-import { expect, Locator, Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 
 export class CartPage {
-  readonly page: Page;
-  readonly checkoutButton: Locator;
-
-  constructor(page: Page) {
+  constructor(page) {
     this.page = page;
     this.checkoutButton = page.getByRole('button', { name: 'Checkout' });
   }
 
-  async verifyProduct(productName: string): Promise<void> {
+  async verifyProduct(productName) {
     await expect(this.page.getByText(productName, { exact: true })).toBeVisible();
   }
 
-  async checkout(): Promise<void> {
+  async checkout() {
     await this.checkoutButton.click();
   }
 }

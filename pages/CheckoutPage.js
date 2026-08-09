@@ -1,15 +1,7 @@
-import { expect, Locator, Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 
 export class CheckoutPage {
-  readonly page: Page;
-  readonly firstName: Locator;
-  readonly lastName: Locator;
-  readonly postalCode: Locator;
-  readonly continueButton: Locator;
-  readonly finishButton: Locator;
-  readonly confirmationHeader: Locator;
-
-  constructor(page: Page) {
+  constructor(page) {
     this.page = page;
     this.firstName = page.getByPlaceholder('First Name');
     this.lastName = page.getByPlaceholder('Last Name');
@@ -19,18 +11,18 @@ export class CheckoutPage {
     this.confirmationHeader = page.locator('[data-test="complete-header"]');
   }
 
-  async enterCustomerDetails(first: string, last: string, zip: string): Promise<void> {
+  async enterCustomerDetails(first, last, zip) {
     await this.firstName.fill(first);
     await this.lastName.fill(last);
     await this.postalCode.fill(zip);
     await this.continueButton.click();
   }
 
-  async finishOrder(): Promise<void> {
+  async finishOrder() {
     await this.finishButton.click();
   }
 
-  async verifyOrderComplete(): Promise<void> {
+  async verifyOrderComplete() {
     await expect(this.confirmationHeader).toHaveText('Thank you for your order!');
   }
 }
