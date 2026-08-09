@@ -28,4 +28,10 @@ export class LoginPage {
   async verifyLoginFailure(message: string): Promise<void> {
     await expect(this.errorMessage).toContainText(message);
   }
+
+  async verifyLoggedOut(): Promise<void> {
+    await expect(this.usernameInput).toBeVisible();
+    await expect(this.passwordInput).toBeVisible();
+    await expect(this.loginButton).toBeVisible();
+  }
 }
