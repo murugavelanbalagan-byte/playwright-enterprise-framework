@@ -1,13 +1,7 @@
-import { expect, Locator, Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 
 export class LoginPage {
-  readonly page: Page;
-  readonly usernameInput: Locator;
-  readonly passwordInput: Locator;
-  readonly loginButton: Locator;
-  readonly errorMessage: Locator;
-
-  constructor(page: Page) {
+  constructor(page) {
     this.page = page;
     this.usernameInput = page.getByPlaceholder('Username');
     this.passwordInput = page.getByPlaceholder('Password');
@@ -15,21 +9,21 @@ export class LoginPage {
     this.errorMessage = page.locator('[data-test="error"]');
   }
 
-  async navigate(): Promise<void> {
+  async navigate() {
     await this.page.goto('/');
   }
 
-  async login(username: string, password: string): Promise<void> {
+  async login(username, password) {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
     await this.loginButton.click();
   }
 
-  async verifyLoginFailure(message: string): Promise<void> {
+  async verifyLoginFailure(message) {
     await expect(this.errorMessage).toContainText(message);
   }
 
-  async verifyLoggedOut(): Promise<void> {
+  async verifyLoggedOut() {
     await expect(this.usernameInput).toBeVisible();
     await expect(this.passwordInput).toBeVisible();
     await expect(this.loginButton).toBeVisible();

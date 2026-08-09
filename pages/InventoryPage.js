@@ -1,13 +1,7 @@
-import { expect, Locator, Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 
 export class InventoryPage {
-  readonly page: Page;
-  readonly title: Locator;
-  readonly cartLink: Locator;
-  readonly menuButton: Locator;
-  readonly logoutLink: Locator;
-
-  constructor(page: Page) {
+  constructor(page) {
     this.page = page;
     this.title = page.locator('[data-test="title"]');
     this.cartLink = page.locator('[data-test="shopping-cart-link"]');
@@ -15,11 +9,11 @@ export class InventoryPage {
     this.logoutLink = page.locator('#logout_sidebar_link');
   }
 
-  async verifyLoaded(): Promise<void> {
+  async verifyLoaded() {
     await expect(this.title).toHaveText('Products');
   }
 
-  async addProductToCart(productName: string): Promise<void> {
+  async addProductToCart(productName) {
     const product = this.page
       .locator('[data-test="inventory-item"]')
       .filter({ hasText: productName });
@@ -27,11 +21,11 @@ export class InventoryPage {
     await product.getByRole('button', { name: 'Add to cart' }).click();
   }
 
-  async openCart(): Promise<void> {
+  async openCart() {
     await this.cartLink.click();
   }
 
-  async logout(): Promise<void> {
+  async logout() {
     await this.menuButton.click();
     await this.logoutLink.click();
   }
